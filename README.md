@@ -1,16 +1,36 @@
-# React + Vite
+# RESTAURANTS DE ÁFRICA
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+``` bash
 
-Currently, two official plugins are available:
+Aquí tienes el texto en español, con un tono claro y natural:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Encuentra todos los restaurantes y hoteles hermosos en África. Tienes la autoridad para agregar y editar sin problema.
 
-## React Compiler
+## Este proyecto es solo con fines educativos y no causará ningún daño.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
 
-## Expanding the ESLint configuration
+Sin embargo, haz lo correcto.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+This project is a simple React CRUD application that demonstrates how to perform Create, Read, Update, and Delete operations using HTTP methods POST, GET, PUT, and DELETE.
+It is designed for learning and demonstration purposes.
+
+## Features
+
+- View a list of items (GET)
+- Add new items (POST)
+- Update existing items (PUT)
+- Delete items (DELETE)
+- REST API integration
+- Clean and reusable components
+- Basic error handling and loading states
+
+## Endpoints
+
+```bash
+    /restaurants
+```
+
+## License
+
+This project is licensed under the MIT License.
