@@ -6,15 +6,15 @@ export default function ReviewSection({ reviews }) {
       {reviews.map((review, index) => (
         <div
           key={index}
-          className="border-b last:border-b-0 pb-4 last:pb-0"
+          className="border-b last:border-b-0 pb-2 last:pb-0 border-green-600"
         >
           <div className="flex justify-between">
             <h4 className="font-medium">{review.reviewer}</h4>
-            <span className="text-sm text-slate-500">
+            <span className="text-sm text-slate-600">
               ⭐ {review.rating}
             </span>
           </div>
-          <p className="text-slate-600">{review.comment}</p>
+          <p className="text-slate-700">{review.comment}</p>
         </div>
       ))}
 
