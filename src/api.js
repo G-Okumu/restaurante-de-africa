@@ -45,3 +45,16 @@ export const deleteRestaurant = (restaurantId) => {
     return res.json();
   });
 };
+
+export const addReview = (restaurantId, reviewData) => {
+    return fetch(`${BASE_URL}/restaurants/${restaurantId}/reviews`, {
+        method: "POST",
+        headers:  {'content-type':'application/json'},
+        body: JSON.stringify(reviewData)
+    }).then(res => {
+        if (res.ok) {
+            throw new Error("Failed to add review");
+        }
+        return res.json();
+    });
+}
