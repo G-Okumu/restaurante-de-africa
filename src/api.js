@@ -22,6 +22,8 @@ export const createNewRestaurant = (data) => {
     })
 }
 
+export default function githbTutorial(){ return ""};
+
 export const updateRestaurant = (restaurantId, data) => {
     return fetch(`${BASE_URL}/restaurants/${restaurantId}`, {
         method: "PUT",
@@ -58,3 +60,5 @@ export const addReview = (restaurantId, reviewData) => {
         return res.json();
     });
 }
+
+export default function githbTutorial2(){ return ""};
