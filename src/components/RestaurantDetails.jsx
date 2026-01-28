@@ -1,33 +1,20 @@
 import { useState, useEffect } from "react";
+import { useRestaurant } from "./hooks/useRestaurant";
+
 import { toast } from "react-toastify";
 
 import Modal from "./Modal";
-import { deleteRestaurant, getRestaurant, updateRestaurant } from "../api";
+import { deleteRestaurant, updateRestaurant } from "../api";
 import ReviewSection from "./ReviewSection";
 import MenuEditor from "./MenuEditor";
+import { useRestaurantForm } from "./hooks/useRestaurantForm";
 
 export default function RestaurantDetails({ restaurantId, onBack }) {
-  const [restaurant, setRestaurant] = useState(null);
+  const [restaurant, setRestaurant] = useRestaurant(restaurantId);
+  const formData = useRestaurantForm(restaurant);
+
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
-
-  const [name, setName] = useState("");
-  const [avatar, setAvatar] = useState("");
-  const [city, setCity] = useState("");
-  const [country, setCountry] = useState("");
-
-  useEffect(() => {
-    getRestaurant(restaurantId).then(setRestaurant);
-  }, [restaurantId]);
-
-  useEffect(() => {
-    if (restaurant) {
-      setName(restaurant.name || "");
-      setAvatar(restaurant.avatar || "");
-      setCity(restaurant.location?.city || "");
-      setCountry(restaurant.location?.country || "");
-    }
-  }, [restaurant]);
 
   const save = async () => {
     if (saving) return;
@@ -38,11 +25,11 @@ export default function RestaurantDetails({ restaurantId, onBack }) {
     try {
       const updated = {
         ...restaurant,
-        name,
-        avatar,
+        name: formData.name,
+        avatar: formData.avatar,
         location: {
-          city,
-          country,
+          city: formData.city,
+          country: formData.country,
         },
       };
 
@@ -58,6 +45,7 @@ export default function RestaurantDetails({ restaurantId, onBack }) {
         autoClose: 3000,
       });
     } catch (error) {
+      console.log(error);
       toast.update(toastId, {
         render: "Failed to update restaurant",
         type: "error",
@@ -150,29 +138,29 @@ export default function RestaurantDetails({ restaurantId, onBack }) {
           <input
             className="w-full border rounded-lg px-3 py-2"
             placeholder="Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            value={formData.name}
+            onChange={(e) => formData.setName(e.target.value)}
           />
 
           <input
             className="w-full border rounded-lg px-3 py-2"
             placeholder="Image URL"
-            value={avatar}
-            onChange={(e) => setAvatar(e.target.value)}
+            value={formData.avatar}
+            onChange={(e) => formData.setAvatar(e.target.value)}
           />
 
           <input
             className="w-full border rounded-lg px-3 py-2"
             placeholder="City"
-            value={city}
-            onChange={(e) => setCity(e.target.value)}
+            value={formData.city}
+            onChange={(e) => formData.setCity(e.target.value)}
           />
 
           <input
             className="w-full border rounded-lg px-3 py-2"
             placeholder="Country"
-            value={country}
-            onChange={(e) => setCountry(e.target.value)}
+            value={formData.country}
+            onChange={(e) => formData.setCountry(e.target.value)}
           />
         </div>
 

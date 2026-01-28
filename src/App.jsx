@@ -58,7 +58,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <ToastContainer position="top-right" />
+      <ToastContainer position="top-center" />
 
       <div className="max-w-4xl mx-auto p-6 space-y-10">
         {/* Header */}
