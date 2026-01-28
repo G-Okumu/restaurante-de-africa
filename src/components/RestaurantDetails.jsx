@@ -42,7 +42,7 @@ export default function RestaurantDetails({ restaurantId, onBack }) {
         render: "Restaurant updated successfully!",
         type: "success",
         isLoading: false,
-        autoClose: 3000,
+        autoClose: 1000,
       });
     } catch (error) {
       console.log(error);
@@ -50,7 +50,7 @@ export default function RestaurantDetails({ restaurantId, onBack }) {
         render: "Failed to update restaurant",
         type: "error",
         isLoading: false,
-        autoClose: 2000,
+        autoClose: 1000,
       });
     } finally {
       setSaving(false);
